@@ -1,0 +1,16 @@
+image:
+  repository: registry.example.com/apps/cutoff-service
+  tag: "1.0.0"
+config:
+  CUTOFF_TIME: "17:00"
+  CUTOFF_ZONE: America/New_York
+route:
+  enabled: true
+networkPolicy:
+  extraFrom:
+    - namespaceSelector:
+        matchLabels:
+          policy-group.network.openshift.io/ingress: ""
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: openshift-user-workload-monitoring

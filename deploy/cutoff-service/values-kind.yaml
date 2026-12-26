@@ -1,0 +1,11 @@
+# Local and pipeline test. The user ID copies what OpenShift does: a high random number in group 0.
+image:
+  repository: cutoff-service
+  tag: dev
+  pullPolicy: Never
+config:
+  CUTOFF_TIME: "17:00"
+  CUTOFF_ZONE: America/New_York
+podSecurityContext:
+  runAsUser: 1000650000
+  runAsGroup: 0

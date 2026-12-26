@@ -1,0 +1,5 @@
+apiVersion: v2
+name: liberty-service
+description: Deploys an application built on the golden Liberty image to OpenShift or EKS
+type: application
+version: 0.1.0

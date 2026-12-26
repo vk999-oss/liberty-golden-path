@@ -1,0 +1,25 @@
+# Run with: helm test <release>
+apiVersion: v1
+kind: Pod
+metadata:
+  name: {{ .Release.Name }}-test
+  annotations:
+    helm.sh/hook: test
+    helm.sh/hook-delete-policy: before-hook-creation
+spec:
+  restartPolicy: Never
+  automountServiceAccountToken: false
+  securityContext:
+    runAsNonRoot: true
+    seccompProfile:
+      type: RuntimeDefault
+    {{- with .Values.podSecurityContext }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+  containers:
+    - name: curl
+      image: {{ include "svc.image" . | quote }}
+      imagePullPolicy: {{ .Values.image.pullPolicy }}
+      securityContext:
+        {{- include "svc.containerSecurity" . | nindent 8 }}
+      command: ["curl", "-fsS", "--max-time", "5", "http://{{ .Release.Name }}/health/ready"]

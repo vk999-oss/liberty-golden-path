@@ -1,0 +1,23 @@
+# Needs the AWS Load Balancer Controller and metrics-server on the cluster.
+image:
+  repository: 111122223333.dkr.ecr.us-east-2.amazonaws.com/cutoff-service
+  tag: "1.0.0"
+config:
+  CUTOFF_TIME: "17:00"
+  CUTOFF_ZONE: America/New_York
+autoscaling:
+  enabled: true
+ingress:
+  enabled: true
+  className: alb
+  host: cutoff.example.com
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internal
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTPS": 443}]'
+    alb.ingress.kubernetes.io/healthcheck-path: /health/ready
+networkPolicy:
+  extraFrom:
+    # The load balancer connects from VPC addresses, not from a pod. Use your load balancer subnets.
+    - ipBlock:
+        cidr: 10.0.0.0/16

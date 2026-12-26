@@ -1,0 +1,47 @@
+# Defaults that suit most services. Application teams override only what they need.
+image:
+  repository: ""     # required
+  tag: ""            # used when digest is empty
+  digest: ""         # sha256:..., preferred for production
+  pullPolicy: IfNotPresent
+
+replicas: 2
+
+# Written to a ConfigMap and passed as environment variables. No secrets here.
+config: {}
+
+# Name of an existing Secret to pass as environment variables, for example one synced from a vault.
+existingSecret: ""
+
+resources:
+  requests:
+    cpu: 200m
+    memory: 512Mi
+  limits:
+    memory: 512Mi    # no CPU limit: throttling slows Java startup
+
+# Leave empty on OpenShift, which assigns a user ID to each project.
+podSecurityContext: {}
+
+autoscaling:
+  enabled: false
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 70
+
+# OpenShift
+route:
+  enabled: false
+  host: ""
+
+# EKS or any cluster with an ingress controller
+ingress:
+  enabled: false
+  className: ""
+  host: ""
+  annotations: {}
+
+networkPolicy:
+  enabled: true
+  # Pods in the same namespace are always allowed. Add ingress controllers and monitoring here.
+  extraFrom: []
