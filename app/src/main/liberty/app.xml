@@ -1,0 +1,4 @@
+<!-- The only server configuration an application team writes. Everything else comes from the golden image. -->
+<server>
+  <webApplication id="cutoff-service" location="cutoff-service.war" contextRoot="/"/>
+</server>

@@ -1,0 +1,3 @@
+*
+!src/main/liberty/app.xml
+!target/cutoff-service.war
