@@ -6,6 +6,12 @@ updates:
   - package-ecosystem: maven
     directory: /app
     schedule: { interval: monthly }
+    ignore:
+      # These must match the Liberty features in images/liberty/server.xml.
+      - dependency-name: "jakarta.platform:*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "org.eclipse.microprofile:*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: terraform
     directory: /infra/aws
     schedule: { interval: monthly }
